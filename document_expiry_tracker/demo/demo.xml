@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <record id="demo_type_trade_license" model="expiry.document.type">
+        <field name="name">Trade license</field>
+        <field name="code">TRADE</field>
+        <field name="alert_offsets">60,30,7,0</field>
+        <field name="color">2</field>
+    </record>
+
+    <record id="demo_type_residence_permit" model="expiry.document.type">
+        <field name="name">Residence permit</field>
+        <field name="code">RES</field>
+        <field name="alert_offsets">90,30,0</field>
+        <field name="color">3</field>
+    </record>
+
+    <record id="demo_type_vehicle_registration" model="expiry.document.type">
+        <field name="name">Vehicle registration</field>
+        <field name="code">VEHICLE</field>
+        <field name="alert_offsets">30,7</field>
+        <field name="color">5</field>
+    </record>
+
+    <record id="demo_doc_license_1" model="expiry.document">
+        <field name="name">Main office trade license</field>
+        <field name="reference">TL-2024-0001</field>
+        <field name="type_id" ref="demo_type_trade_license"/>
+        <field name="issue_date" eval="(DateTime.today() - relativedelta(years=1)).strftime('%Y-%m-%d')"/>
+        <field name="expiry_date" eval="(DateTime.today() + relativedelta(days=45)).strftime('%Y-%m-%d')"/>
+        <field name="partner_id" ref="base.main_partner"/>
+        <field name="res_ref" eval="'res.partner,%d' % ref('base.main_partner')"/>
+    </record>
+
+    <record id="demo_doc_permit_1" model="expiry.document">
+        <field name="name">Alex Lee — residence permit</field>
+        <field name="reference">RP-882-1</field>
+        <field name="type_id" ref="demo_type_residence_permit"/>
+        <field name="issue_date" eval="(DateTime.today() - relativedelta(years=1)).strftime('%Y-%m-%d')"/>
+        <field name="expiry_date" eval="(DateTime.today() + relativedelta(days=5)).strftime('%Y-%m-%d')"/>
+        <field name="partner_id" ref="base.res_partner_2"/>
+        <field name="res_ref" eval="'res.partner,%d' % ref('base.res_partner_2')"/>
+    </record>
+
+    <record id="demo_doc_vehicle_expired" model="expiry.document">
+        <field name="name">Van #1 — expired registration</field>
+        <field name="reference">VR-401</field>
+        <field name="type_id" ref="demo_type_vehicle_registration"/>
+        <field name="issue_date" eval="(DateTime.today() - relativedelta(years=2)).strftime('%Y-%m-%d')"/>
+        <field name="expiry_date" eval="(DateTime.today() - relativedelta(days=20)).strftime('%Y-%m-%d')"/>
+    </record>
+
+</odoo>

@@ -1,0 +1,7 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_expiry_document_type_user,expiry.document.type.user,model_expiry_document_type,group_expiry_user,1,0,0,0
+access_expiry_document_type_manager,expiry.document.type.manager,model_expiry_document_type,group_expiry_manager,1,1,1,1
+access_expiry_document_user,expiry.document.user,model_expiry_document,group_expiry_user,1,1,1,1
+access_expiry_document_manager,expiry.document.manager,model_expiry_document,group_expiry_manager,1,1,1,1
+access_expiry_document_renewal_wizard_user,expiry.document.renewal.wizard.user,model_expiry_document_renewal_wizard,group_expiry_user,1,1,1,1
+access_expiry_document_report_wizard_user,expiry.document.report.wizard.user,model_expiry_document_report_wizard,group_expiry_user,1,1,1,1
