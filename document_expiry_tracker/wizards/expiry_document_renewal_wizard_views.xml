@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <record id="view_expiry_document_renewal_wizard_form" model="ir.ui.view">
+        <field name="name">expiry.document.renewal.wizard.form</field>
+        <field name="model">expiry.document.renewal.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Renew document">
+                <group>
+                    <field name="source_document_id" readonly="1"/>
+                    <field name="name"/>
+                    <field name="reference"/>
+                    <field name="issue_date"/>
+                    <field name="expiry_date"/>
+                    <field name="archive_source"/>
+                </group>
+                <footer>
+                    <button name="action_confirm"
+                            string="Create renewal"
+                            type="object"
+                            class="btn-primary"/>
+                    <button string="Cancel" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+</odoo>

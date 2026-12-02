@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <menuitem id="menu_expiry_root"
+              name="Expiry"
+              sequence="80"
+              web_icon="document_expiry_tracker,static/description/icon.png"/>
+
+    <menuitem id="menu_expiry_documents"
+              name="Documents"
+              parent="menu_expiry_root"
+              action="action_expiry_document"
+              sequence="10"/>
+
+    <menuitem id="menu_expiry_report"
+              name="Summary report"
+              parent="menu_expiry_root"
+              action="action_expiry_document_report_wizard"
+              sequence="20"/>
+
+    <menuitem id="menu_expiry_configuration"
+              name="Configuration"
+              parent="menu_expiry_root"
+              sequence="90"
+              groups="document_expiry_tracker.group_expiry_manager"/>
+
+    <menuitem id="menu_expiry_configuration_types"
+              name="Document types"
+              parent="menu_expiry_configuration"
+              action="action_expiry_document_type"
+              sequence="10"/>
+
+    <menuitem id="menu_expiry_configuration_settings"
+              name="Settings"
+              parent="menu_expiry_configuration"
+              action="action_expiry_settings"
+              sequence="20"/>
+
+</odoo>

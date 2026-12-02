@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <record id="view_expiry_document_type_list" model="ir.ui.view">
+        <field name="name">expiry.document.type.list</field>
+        <field name="model">expiry.document.type</field>
+        <field name="arch" type="xml">
+            <list string="Document types">
+                <field name="name"/>
+                <field name="code"/>
+                <field name="alert_offsets"/>
+                <field name="default_responsible_id"/>
+                <field name="company_id" groups="base.group_multi_company" optional="show"/>
+                <field name="active" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_expiry_document_type_form" model="ir.ui.view">
+        <field name="name">expiry.document.type.form</field>
+        <field name="model">expiry.document.type</field>
+        <field name="arch" type="xml">
+            <form string="Document type">
+                <sheet>
+                    <widget name="web_ribbon" title="Archived" bg_color="bg-danger" invisible="active"/>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="code"/>
+                            <field name="default_responsible_id"/>
+                        </group>
+                        <group>
+                            <field name="alert_offsets"
+                                   placeholder="30,7,0"
+                                   help="Comma-separated non-negative integers (days before expiry)."/>
+                            <field name="color" widget="color_picker"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                            <field name="active"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_expiry_document_type" model="ir.actions.act_window">
+        <field name="name">Document types</field>
+        <field name="res_model">expiry.document.type</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+</odoo>
