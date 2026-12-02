@@ -1,0 +1,14 @@
+name: CI
+
+on:
+  push:
+    branches: [19.0, 20.0, main]
+  pull_request:
+
+jobs:
+  ci:
+    uses: AJawaher/odoo-dev-template/.github/workflows/ci.yml@main
+    with:
+      module: document_expiry_tracker
+      odoo-version: "19.0"
+      python-version: "3.10"

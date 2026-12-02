@@ -1,0 +1,22 @@
+[tool.ruff]
+target-version = "py310"
+line-length = 100
+extend-exclude = ["__pycache__", "static", ".venv"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "C4", "SIM"]
+ignore = ["E501"]
+
+[tool.ruff.lint.per-file-ignores]
+"__manifest__.py" = ["B018"]
+"**/tests/*" = ["S101"]
+
+[tool.coverage.run]
+branch = true
+omit = ["*/tests/*", "*/__manifest__.py", "*/migrations/*"]
+
+[tool.coverage.report]
+precision = 1
+show_missing = true
+skip_empty = true
+fail_under = 85

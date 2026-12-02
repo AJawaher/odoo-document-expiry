@@ -1,0 +1,53 @@
+# French translation for document_expiry_tracker.
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Language: fr\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#. module: document_expiry_tracker
+msgid "Expiry documents"
+msgstr "Documents à expiration"
+
+#. module: document_expiry_tracker
+msgid "Expiry"
+msgstr "Expirations"
+
+#. module: document_expiry_tracker
+msgid "Configuration"
+msgstr "Configuration"
+
+#. module: document_expiry_tracker
+msgid "Name"
+msgstr "Nom"
+
+#. module: document_expiry_tracker
+msgid "Document number"
+msgstr "Numéro de document"
+
+#. module: document_expiry_tracker
+msgid "Type"
+msgstr "Type"
+
+#. module: document_expiry_tracker
+msgid "Expiry date"
+msgstr "Date d'expiration"
+
+#. module: document_expiry_tracker
+msgid "Responsible"
+msgstr "Responsable"
+
+#. module: document_expiry_tracker
+msgid "Valid"
+msgstr "Valide"
+
+#. module: document_expiry_tracker
+msgid "Expiring soon"
+msgstr "Expire bientôt"
+
+#. module: document_expiry_tracker
+msgid "Expired"
+msgstr "Expiré"
