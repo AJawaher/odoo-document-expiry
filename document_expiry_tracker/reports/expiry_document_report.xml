@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+    <template id="report_expiry_summary_document">
+        <t t-call="web.html_container">
+            <t t-call="web.external_layout">
+                <div class="page">
+                    <h2>Expiry summary</h2>
+                    <p>
+                        <strong>Documents: </strong><t t-esc="len(docs)"/>
+                    </p>
+                    <t t-set="states" t-value="['expired', 'expiring', 'valid']"/>
+                    <t t-foreach="states" t-as="state">
+                        <t t-set="docs_in_state" t-value="docs.filtered(lambda d: d.state == state)"/>
+                        <t t-if="docs_in_state">
+                            <h3 t-attf-class="text-{{ 'danger' if state == 'expired' else 'warning' if state == 'expiring' else 'success' }}">
+                                <span t-if="state == 'expired'">Expired</span>
+                                <span t-elif="state == 'expiring'">Expiring soon</span>
+                                <span t-else="">Valid</span>
+                                (<t t-esc="len(docs_in_state)"/>)
+                            </h3>
+                            <t t-foreach="docs_in_state.mapped('type_id')" t-as="type_rec">
+                                <t t-set="docs_of_type" t-value="docs_in_state.filtered(lambda d, tid=type_rec.id: d.type_id.id == tid)"/>
+                                <h4><t t-esc="type_rec.name"/></h4>
+                                <table class="table table-sm">
+                                    <thead>
+                                        <tr>
+                                            <th>Name</th>
+                                            <th>Reference</th>
+                                            <th>Linked record</th>
+                                            <th>Responsible</th>
+                                            <th class="text-end">Expiry date</th>
+                                            <th class="text-end">Days left</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr t-foreach="docs_of_type" t-as="doc">
+                                            <td><t t-esc="doc.name"/></td>
+                                            <td><t t-esc="doc.reference or ''"/></td>
+                                            <td>
+                                                <t t-if="doc.res_ref">
+                                                    <t t-esc="doc.res_ref.display_name"/>
+                                                </t>
+                                            </td>
+                                            <td><t t-esc="doc.responsible_id.name or ''"/></td>
+                                            <td class="text-end"><t t-esc="doc.expiry_date"/></td>
+                                            <td class="text-end"><t t-esc="doc.days_left"/></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </t>
+                        </t>
+                    </t>
+                </div>
+            </t>
+        </t>
+    </template>
+
+</odoo>
